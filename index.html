@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>KaurDesigns – Wear Your Identity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --gold:#c9a96e;
+  --gold-light:#e0c898;
+  --dark:#0d0b08;
+  --dark2:#141209;
+  --dark3:#1c1810;
+  --cream:#f0ece4;
+  --cream2:#d8d2c4;
+  --muted:rgba(240,236,228,0.45);
+  --border:rgba(201,169,110,0.18);
+}
+html{scroll-behavior:smooth;}
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--dark);
+  color:var(--cream);
+  overflow-x:hidden;
+  cursor:none;
+}
+/* Custom Cursor */
+.cursor{
+  position:fixed;width:10px;height:10px;
+  background:var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9999;
+  transition:transform 0.15s ease;
+  transform:translate(-50%,-50%);
+}
+.cursor-ring{
+  position:fixed;width:36px;height:36px;
+  border:0.5px solid var(--gold);border-radius:50%;
+  pointer-events:none;z-index:9998;
+  transition:transform 0.3s ease, width 0.3s, height 0.3s, opacity 0.3s;
+  transform:translate(-50%,-50%);
+  opacity:0.5;
+}
+/* Nav */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:1.4rem 3rem;
+  background:rgba(13,11,8,0.85);
+  backdrop-filter:blur(12px);
+  border-bottom:0.5px solid var(--border);
+}
+.nav-logo{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;font-weight:300;
+  letter-spacing:0.15em;color:var(--gold);
+  text-decoration:none;
+}
+.nav-logo span{color:var(--cream);}
+.nav-links{display:flex;gap:2rem;list-style:none;}
+.nav-links a{
+  font-size:11px;letter-spacing:0.12em;
+  text-transform:uppercase;color:var(--muted);
+  text-decoration:none;transition:color 0.2s;
+}
+.nav-links a:hover{color:var(--gold);}
+.nav-cta{
+  font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  padding:8px 20px;border:0.5px solid var(--gold);
+  color:var(--gold);background:transparent;
+  border-radius:50px;cursor:none;
+  transition:all 0.2s;text-decoration:none;
+}
+.nav-cta:hover{background:var(--gold);color:var(--dark);}
+/* Hero */
+.hero{
+  min-height:100vh;display:flex;align-items:center;
+  justify-content:center;position:relative;overflow:hidden;
+  padding:6rem 2rem 4rem;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%, rgba(201,169,110,0.07) 0%, transparent 70%);
+}
+.hero-lines{
+  position:absolute;inset:0;
+  background-image:repeating-linear-gradient(
+    0deg, transparent, transparent 60px,
+    rgba(201,169,110,0.03) 60px, rgba(201,169,110,0.03) 61px
+  );
+}
+.hero-inner{text-align:center;max-width:780px;position:relative;}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:11px;letter-spacing:0.2em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:2rem;
+  padding:8px 20px;border:0.5px solid var(--border);
+  border-radius:50px;background:rgba(201,169,110,0.06);
+}
+.badge-dot{
+  width:5px;height:5px;border-radius:50%;
+  background:var(--gold);animation:pulse 2s infinite;
+}
+@keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.3;}}
+.hero h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(52px,8vw,96px);
+  font-weight:300;line-height:1.0;
+  color:var(--cream);margin-bottom:1rem;
+  animation:fadeUp 0.9s ease both;
+}
+.hero h1 em{font-style:italic;color:var(--gold);}
+.hero-scripts{
+  display:flex;justify-content:center;gap:2rem;
+  font-size:clamp(18px,4vw,32px);
+  color:var(--cream2);margin:1.5rem 0;
+  animation:fadeUp 0.9s 0.15s ease both;
+}
+.hero-scripts span{opacity:0.5;}
+.hero-sub{
+  font-size:15px;font-weight:300;color:var(--muted);
+  line-height:1.7;max-width:480px;margin:0 auto 2.5rem;
+  animation:fadeUp 0.9s 0.25s ease both;
+}
+.hero-btns{
+  display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;
+  animation:fadeUp 0.9s 0.35s ease both;
+}
+.btn-primary{
+  padding:14px 36px;background:var(--gold);color:var(--dark);
+  border:none;border-radius:50px;font-family:'DM Sans',sans-serif;
+  font-size:12px;letter-spacing:0.12em;text-transform:uppercase;
+  font-weight:500;cursor:none;transition:all 0.2s;text-decoration:none;
+  display:inline-block;
+}
+.btn-primary:hover{background:var(--gold-light);transform:translateY(-1px);}
+.btn-secondary{
+  padding:14px 36px;background:transparent;color:var(--cream);
+  border:0.5px solid rgba(240,236,228,0.25);border-radius:50px;
+  font-family:'DM Sans',sans-serif;font-size:12px;
+  letter-spacing:0.12em;text-transform:uppercase;
+  cursor:none;transition:all 0.2s;text-decoration:none;display:inline-block;
+}
+.btn-secondary:hover{border-color:var(--gold);color:var(--gold);}
+.hero-scroll{
+  position:absolute;bottom:2rem;left:50%;transform:translateX(-50%);
+  display:flex;flex-direction:column;align-items:center;gap:8px;
+  font-size:10px;letter-spacing:0.15em;text-transform:uppercase;
+  color:var(--muted);animation:fadeIn 1s 1s both;
+}
+.scroll-line{
+  width:0.5px;height:40px;background:linear-gradient(var(--gold),transparent);
+  animation:scrollPulse 2s infinite;
+}
+@keyframes scrollPulse{0%,100%{opacity:0.3;}50%{opacity:1;}}
+@keyframes fadeUp{from{opacity:0;transform:translateY(24px);}to{opacity:1;transform:none;}}
+@keyframes fadeIn{from{opacity:0;}to{opacity:1;}}
+/* Section base */
+section{padding:6rem 2rem;}
+.container{max-width:1100px;margin:0 auto;}
+.section-label{
+  font-size:10px;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--gold);margin-bottom:1rem;
+  display:flex;align-items:center;gap:12px;
+}
+.section-label::after{
+  content:'';display:block;width:40px;height:0.5px;background:var(--gold);opacity:0.5;
+}
+.section-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:clamp(32px,5vw,52px);font-weight:300;
+  color:var(--cream);line-height:1.1;margin-bottom:1rem;
+}
+.section-title em{color:var(--gold);font-style:italic;}
+/* Personalization Studio */
+.studio{background:var(--dark2);}
+.studio-grid{
+  display:grid;grid-template-columns:1fr 1fr;
+  gap:3rem;align-items:start;margin-top:3rem;
+}
+.studio-card{
+  background:rgba(255,255,255,0.03);
+  border:0.5px solid var(--border);
+  border-radius:16px;padding:2rem;
+}
+.studio-card-label{
+  font-size:10px;letter-spacing:0.18em;text-transform:uppercase;
+  color:var(--muted);margin-bottom:1rem;
+}
+.studio-input{
+  width:100%;background:rgba(255,255,255,0.05);
+  border:0.5px solid rgba(201,169,110,0.3);
+  border-radius:10px;padding:14px 18px;
+  font-family:'DM Sans',sans-serif;font-size:16px;
+  color:var(--cream);outline:none;transition:border-color 0.2s;
+}
+.studio-input:focus{border-color:rgba(201,169,110,0.7);}
+.studio-input::placeholder{color:rgba(240,236,228,0.2);}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:0.75rem;}
+.chip{
+  font-size:11px;letter-spacing:0.05em;padding:5px 12px;
+  border-radius:50px;border:0.5px solid rgba(201,169,110,0.2);
+  color:rgba(201,169,110,0.7);cursor:none;background:transparent;
+  font-family:'DM Sans',sans-serif;transition:all 0.15s;
+}
+.chip:hover{border-color:rgba(201,169,110,0.6);color:var(--gold);background:rgba(201,169,110,0.08);}
+.script-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:1.5rem;}
+.script-box{
+  background:rgba(255,255,255,0.03);border:0.5px solid rgba(201,169,110,0.15);
+  border-radius:10px;padding:0.9rem;text-align:center;transition:all 0.2s;
+}
+.script-box.active{border-color:rgba(201,169,110,0.5);background:rgba(201,169,110,0.07);}
+.script-lang{font-size:9px;letter-spacing:0.12em;text-transform:uppercase;color:var(--muted);margin-bottom:4px;}
+.script-word{font-size:20px;color:var(--cream);transition:color 0.3s;}
+.script-box.active .script-word{color:var(--gold);}
+/* Mockup */
+.mockup-wrap{position:relative;display:inline-flex;justify-content:center;align-items:center;}
+.mockup-glow{
+  position:absolute;width:200px;height:200px;border-radius:50%;
+  background:radial-gradient(circle, rgba(201,169,110,0.15) 0%, transparent 70%);
+  pointer-events:none;
+}
+.garment-svg{width:220px;height:260px;display:block;}
+.mockup-overlay{
+  position:absolute;
+  top:50%;left:50%;
+  transform:translate(-50%,-20%);
+  display:flex;flex-direction:column;
+  align-items:center;gap:5px;pointer-events:none;
+  width:100px;text-align:center;
+}
+.ov-en{font-family:'DM Sans',sans-serif;font-size:12px;letter-spacing:0.1em;color:#1a1208;word-break:break-word;}
+.ov-pun{font-size:18px;color:#1a1208;line-height:1.2;word-break:break-word;}
+.ov-ur{font-size:14px;color:#1a1208;direction:rtl;line-height:1.2;word-break:break-word;}
+.ov-line{width:28px;height:0.5px;background:rgba(26,18,8,0.3);}
+/* Product tabs */
+.prod-tabs{display:flex;gap:8px;margin:1.5rem 0 1rem;}
+.prod-tab{
+  padding:7px 16px;border-radius:50px;font-size:11px;
+  letter-spacing:0.08em;border:0.5px solid rgba(201,169,110,0.2);
+  background:transparent;color:var(--muted);cursor:none;
+  font-family:'DM Sans',sans-serif;transition:all 0.2s;
+}
+.prod-tab.active,.prod-tab:hover{
+  border-color:rgba(201,169,110,0.6);color:var(--gold);
+  background:rgba(201,169,110,0.08);
+}
+.colors{display:flex;gap:8px;margin-bottom:1.5rem;}
+.swatch{
+  width:26px;height:26px;border-radius:50%;cursor:none;
+  border:2px solid transparent;transition:all 0.15s;
+}
+.swatch.on{border-color:var(--gold);transform:scale(1.15);}
+.price-row{
+  display:flex;justify-content:space-between;align-items:center;
+  padding:12px 0;border-top:0.5px solid rgba(201,169,110,0.12);
+}
+.price-label{font-size:13px;color:var(--muted);}
+.price-val{
+  font-family:'Cormorant Garamond',serif;
+  font-size:26px;font-weight:400;color:var(--gold);
+}
+.btn-cart{
+  width:100%;background:var(--gold);color:var(--dark);border:none;
+  border-radius:10px;padding:15px;font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:500;letter-spacing:0.12em;text-transform:uppercase;
+  cursor:none;transition:all 0.2s;margin-top:1rem;
+}
+.btn-cart:hover{background:var(--gold-light);}
+/* Features */
+.features-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.feat-card{
+  border:0.5px solid var(--border);border-radius:14px;
+  padding:2rem;transition:border-color 0.3s;
+}
+.feat-card:hover{border-color:rgba(201,169,110,0.4);}
+.feat-icon{
+  font-size:28px;margin-bottom:1rem;
+}
+.feat-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:22px;font-weight:400;color:var(--cream);
+  margin-bottom:0.5rem;
+}
+.feat-text{font-size:13px;color:var(--muted);line-height:1.7;}
+/* Process */
+.process{background:var(--dark2);}
+.process-steps{
+  display:grid;grid-template-columns:repeat(4,1fr);
+  gap:2rem;margin-top:3rem;position:relative;
+}
+.process-steps::before{
+  content:'';position:absolute;top:28px;left:10%;right:10%;
+  height:0.5px;background:linear-gradient(90deg,transparent,var(--gold),transparent);
+  opacity:0.3;
+}
+.step{text-align:center;position:relative;}
+.step-num{
+  width:56px;height:56px;border-radius:50%;
+  border:0.5px solid var(--border);
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Cormorant Garamond',serif;font-size:22px;
+  color:var(--gold);margin:0 auto 1.25rem;
+  background:var(--dark);position:relative;z-index:1;
+}
+.step-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:18px;color:var(--cream);margin-bottom:0.5rem;
+}
+.step-text{font-size:12px;color:var(--muted);line-height:1.6;}
+/* Marquee */
+.marquee-section{
+  padding:2rem 0;overflow:hidden;
+  border-top:0.5px solid var(--border);border-bottom:0.5px solid var(--border);
+}
+.marquee-track{
+  display:flex;gap:3rem;white-space:nowrap;
+  animation:marquee 20s linear infinite;
+}
+@keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+.marquee-item{
+  font-family:'Cormorant Garamond',serif;font-size:24px;
+  font-weight:300;color:var(--muted);letter-spacing:0.05em;
+  display:flex;align-items:center;gap:3rem;
+}
+.marquee-sep{color:var(--gold);font-size:12px;}
+/* Testimonials */
+.testi-grid{
+  display:grid;grid-template-columns:repeat(3,1fr);
+  gap:1.5rem;margin-top:3rem;
+}
+.testi-card{
+  border:0.5px solid var(--border);border-radius:14px;
+  padding:1.75rem;
+}
+.testi-stars{color:var(--gold);font-size:13px;margin-bottom:1rem;letter-spacing:2px;}
+.testi-text{
+  font-family:'Cormorant Garamond',serif;font-style:italic;
+  font-size:17px;color:var(--cream2);line-height:1.5;margin-bottom:1.25rem;
+}
+.testi-author{font-size:12px;color:var(--muted);}
+.testi-author strong{color:var(--cream);display:block;font-style:normal;font-size:13px;}
+/* Newsletter */
+.newsletter{
+  background:linear-gradient(135deg,rgba(201,169,110,0.08),rgba(201,169,110,0.03));
+  border:0.5px solid var(--border);border-radius:20px;
+  padding:3rem;text-align:center;margin:4rem 0;
+}
+.newsletter h2{
+  font-family:'Cormorant Garamond',serif;
+  font-size:36px;font-weight:300;color:var(--cream);margin-bottom:0.5rem;
+}
+.newsletter p{font-size:14px;color:var(--muted);margin-bottom:2rem;}
+.nl-form{display:flex;gap:10px;max-width:400px;margin:0 auto;}
+.nl-input{
+  flex:1;background:rgba(255,255,255,0.05);
+  border:0.5px solid rgba(201,169,110,0.3);
+  border-radius:50px;padding:12px 20px;
+  font-family:'DM Sans',sans-serif;font-size:14px;
+  color:var(--cream);outline:none;
+}
+.nl-input::placeholder{color:var(--muted);}
+.nl-btn{
+  background:var(--gold);color:var(--dark);border:none;
+  border-radius:50px;padding:12px 24px;font-family:'DM Sans',sans-serif;
+  font-size:12px;font-weight:500;letter-spacing:0.1em;
+  text-transform:uppercase;cursor:none;transition:background 0.2s;
+  white-space:nowrap;
+}
+.nl-btn:hover{background:var(--gold-light);}
+/* Footer */
+footer{
+  padding:3rem 2rem;border-top:0.5px solid var(--border);
+  display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.footer-logo{
+  font-family:'Cormorant Garamond',serif;font-size:18px;
+  font-weight:300;letter-spacing:0.15em;color:var(--gold);
+}
+.footer-logo span{color:var(--cream);}
+.footer-links{display:flex;gap:1.5rem;}
+.footer-links a{
+  font-size:11px;letter-spacing:0.1em;text-transform:uppercase;
+  color:var(--muted);text-decoration:none;transition:color 0.2s;
+}
+.footer-links a:hover{color:var(--gold);}
+.footer-copy{font-size:11px;color:rgba(240,236,228,0.2);}
+/* Toast */
+.toast{
+  position:fixed;bottom:2rem;right:2rem;z-index:999;
+  background:var(--gold);color:var(--dark);
+  padding:14px 24px;border-radius:50px;
+  font-size:13px;font-weight:500;letter-spacing:0.05em;
+  transform:translateY(100px);opacity:0;
+  transition:all 0.3s ease;
+}
+.toast.show{transform:translateY(0);opacity:1;}
+/* Responsive */
+@media(max-width:768px){
+  nav{padding:1rem 1.5rem;}
+  .nav-links{display:none;}
+  .studio-grid{grid-template-columns:1fr;}
+  .features-grid{grid-template-columns:1fr;}
+  .process-steps{grid-template-columns:1fr 1fr;}
+  .testi-grid{grid-template-columns:1fr;}
+  .nl-form{flex-direction:column;}
+  footer{flex-direction:column;text-align:center;}
+  .process-steps::before{display:none;}
+}
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">KAUR<span>designs</span></a>
+  <ul class="nav-links">
+    <li><a href="#studio">Studio</a></li>
+    <li><a href="#process">Prozess</a></li>
+    <li><a href="#about">About</a></li>
+  </ul>
+  <a href="#studio" class="nav-cta">Design starten</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-lines"></div>
+  <div class="hero-inner">
+    <div class="hero-badge"><span class="badge-dot"></span> Punjabi Diaspora Weltweit</div>
+    <h1>Wear your<br/><em>identity.</em></h1>
+    <div class="hero-scripts">
+      <span>ਕੌਰ</span>
+      <span style="color:var(--gold);font-size:0.5em;align-self:center;">✦</span>
+      <span>Kaur</span>
+      <span style="color:var(--gold);font-size:0.5em;align-self:center;">✦</span>
+      <span>کور</span>
+    </div>
+    <p class="hero-sub">Dein Name. Deine Schrift. Deine Wurzeln — auf premium Kleidung, die deine Identität feiert.</p>
+    <div class="hero-btns">
+      <a href="#studio" class="btn-primary">Jetzt personalisieren</a>
+      <a href="#process" class="btn-secondary">Wie es funktioniert</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    Scroll
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-section">
+  <div class="marquee-track" id="marquee">
+    <div class="marquee-item">ਕੌਰ <span class="marquee-sep">✦</span> Kaur <span class="marquee-sep">✦</span> کور <span class="marquee-sep">✦</span> ਸਿੰਘ <span class="marquee-sep">✦</span> Singh <span class="marquee-sep">✦</span> سنگھ <span class="marquee-sep">✦</span> ਵਾਹਿਗੁਰੂ <span class="marquee-sep">✦</span> Waheguru <span class="marquee-sep">✦</span> واہِگُرُو <span class="marquee-sep">✦</span> ਪੰਜਾਬ <span class="marquee-sep">✦</span> Panjab <span class="marquee-sep">✦</span> پنجاب <span class="marquee-sep">✦</span></div>
+    <div class="marquee-item" aria-hidden="true">ਕੌਰ <span class="marquee-sep">✦</span> Kaur <span class="marquee-sep">✦</span> کور <span class="marquee-sep">✦</span> ਸਿੰਘ <span class="marquee-sep">✦</span> Singh <span class="marquee-sep">✦</span> سنگھ <span class="marquee-sep">✦</span> ਵਾਹਿਗੁਰੂ <span class="marquee-sep">✦</span> Waheguru <span class="marquee-sep">✦</span> واہِگُرُو <span class="marquee-sep">✦</span> ਪੰਜਾਬ <span class="marquee-sep">✦</span> Panjab <span class="marquee-sep">✦</span> پنجاب <span class="marquee-sep">✦</span></div>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="about">
+  <div class="container">
+    <div class="section-label">Warum KaurDesigns</div>
+    <h2 class="section-title">Mehr als ein <em>T-Shirt.</em></h2>
+    <p style="font-size:15px;color:var(--muted);max-width:500px;line-height:1.7;">Eine Marke für Menschen, die zwischen zwei Welten leben – und stolz auf beide sind.</p>
+    <div class="features-grid">
+      <div class="feat-card">
+        <div class="feat-icon">✍️</div>
+        <div class="feat-title">Drei Schriften</div>
+        <p class="feat-text">Jedes Design in Punjabi (Gurmukhi), Urdu und Englisch – deine Identität in ihrer ganzen Tiefe.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🎨</div>
+        <div class="feat-title">Vollständig personalisiert</div>
+        <p class="feat-text">Dein Name, dein Wort, dein Satz. Kein Massenprodukt – jedes Stück einzigartig wie du.</p>
+      </div>
+      <div class="feat-card">
+        <div class="feat-icon">🌍</div>
+        <div class="feat-title">Weltweit geliefert</div>
+        <p class="feat-text">Von Deutschland, UK bis Kanada – die Punjabi-Diaspora bekommt ihre Bestellung direkt nach Hause.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STUDIO -->
+<section class="studio" id="studio">
+  <div class="container">
+    <div class="section-label">Personalization Studio</div>
+    <h2 class="section-title">Design dein<br/><em>eigenes Stück.</em></h2>
+    <div class="studio-grid">
+      <!-- LEFT: Controls -->
+      <div>
+        <div class="studio-card">
+          <div class="studio-card-label">01 — Dein Name oder Wort</div>
+          <input class="studio-input" id="mainInput" type="text" placeholder="z.B. Kaur, Priya, Waheguru..." maxlength="20"/>
+          <p id="nameHint" style="display:none;margin-top:8px;font-size:11px;color:var(--gold);letter-spacing:0.05em;">⚠️ Name nicht gefunden – schreib uns auf Instagram und wir fügen ihn hinzu!</p>
+          <div class="chips">
+            <button class="chip" onclick="setWord('Kaur')">Kaur</button>
+            <button class="chip" onclick="setWord('Singh')">Singh</button>
+            <button class="chip" onclick="setWord('Waheguru')">Waheguru</button>
+            <button class="chip" onclick="setWord('Panjab')">Panjab</button>
+            <button class="chip" onclick="setWord('Ik Onkar')">Ik Onkar</button>
+            <button class="chip" onclick="setWord('Satnam')">Satnam</button>
+          </div>
+          <div class="script-grid">
+            <div class="script-box active"><div class="script-lang">English</div><div class="script-word" id="stEn">Kaur</div></div>
+            <div class="script-box active"><div class="script-lang">ਪੰਜਾਬੀ</div><div class="script-word" id="stPun">ਕੌਰ</div></div>
+            <div class="script-box active"><div class="script-lang">اردو</div><div class="script-word" id="stUr">کور</div></div>
+          </div>
+        </div>
+
+        <div class="studio-card" style="margin-top:1rem;">
+          <div class="studio-card-label">02 — Produkt & Farbe</div>
+          <div class="prod-tabs">
+            <button class="prod-tab active" onclick="setProd('hoodie','55',this)">Hoodie</button>
+            <button class="prod-tab" onclick="setProd('tshirt','38',this)">T-Shirt</button>
+            <button class="prod-tab" onclick="setProd('poster','25',this)">Poster</button>
+          </div>
+          <div class="colors">
+            <div class="swatch on" style="background:#f5f0e8;" onclick="setColor('#f5f0e8','#1a1208',this)"></div>
+            <div class="swatch" style="background:#1a1208;" onclick="setColor('#1a1208','#f0ece4',this)"></div>
+            <div class="swatch" style="background:#2d3a2e;" onclick="setColor('#2d3a2e','#e8f0e8',this)"></div>
+            <div class="swatch" style="background:#3a2030;" onclick="setColor('#3a2030','#f0e0ea',this)"></div>
+            <div class="swatch" style="background:#2a2a4a;" onclick="setColor('#2a2a4a','#e0e0f5',this)"></div>
+          </div>
+          <div class="price-row">
+            <span class="price-label">Personalisiertes <span id="prodName">Hoodie</span></span>
+            <span class="price-val">€<span id="prodPrice">55</span></span>
+          </div>
+          <div style="display:flex;justify-content:space-between;padding:8px 0;font-size:11px;color:rgba(240,236,228,0.25);">
+            <span>inkl. MwSt. + Versand</span>
+            <span style="color:var(--gold);">✦ Handgefertigt</span>
+          </div>
+          <button class="btn-cart" onclick="addToCart()">Via Instagram bestellen 📲</button>
+        </div>
+      </div>
+
+      <!-- RIGHT: Mockup -->
+      <div>
+        <div class="studio-card" style="display:flex;flex-direction:column;align-items:center;padding:2.5rem 2rem;">
+          <div style="font-size:10px;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-bottom:1.5rem;align-self:flex-start;">Vorschau</div>
+          <div class="mockup-wrap">
+            <div class="mockup-glow"></div>
+            <svg class="garment-svg" id="garmentSvg" viewBox="0 0 200 240">
+              <path id="garmentShape" d="M60,20 L20,60 L40,70 L40,210 L160,210 L160,70 L180,60 L140,20 Q120,8 100,13 Q80,8 60,20Z" fill="#f5f0e8"/>
+              <path id="garmentShadow1" d="M60,20 L20,60 L40,70 L40,210 L46,210 L46,68 L37,68 L34,64 L60,20Z" fill="rgba(0,0,0,0.06)"/>
+              <path id="garmentShadow2" d="M140,20 L180,60 L163,68 L154,68 L154,210 L160,210 L160,70 L180,60Z" fill="rgba(0,0,0,0.04)"/>
+            </svg>
+            <div class="mockup-overlay" id="mockupText">
+              <div class="ov-en" id="ovEn">Kaur</div>
+              <div class="ov-line"></div>
+              <div class="ov-pun" id="ovPun">ਕੌਰ</div>
+              <div class="ov-line"></div>
+              <div class="ov-ur" id="ovUr">کور</div>
+            </div>
+          </div>
+          <p style="font-size:11px;color:rgba(240,236,228,0.25);margin-top:1.5rem;letter-spacing:0.05em;text-align:center;">Vorschau – finale Druckqualität kann abweichen</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="process" id="process">
+  <div class="container">
+    <div class="section-label">So einfach geht's</div>
+    <h2 class="section-title">Von der Idee zum<br/><em>fertigen Stück.</em></h2>
+    <div class="process-steps">
+      <div class="step">
+        <div class="step-num">1</div>
+        <div class="step-title">Name eingeben</div>
+        <p class="step-text">Gib deinen Namen oder ein bedeutungsvolles Wort in unser Studio ein.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">2</div>
+        <div class="step-title">Produkt wählen</div>
+        <p class="step-text">Hoodie, T-Shirt oder Poster – in deiner Wunschfarbe.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">3</div>
+        <div class="step-title">Wir gestalten</div>
+        <p class="step-text">Unser Team setzt dein Design professionell in drei Schriften um.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">4</div>
+        <div class="step-title">Lieferung weltweit</div>
+        <p class="step-text">Dein einzigartiges Stück kommt direkt zu dir nach Hause.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section>
+  <div class="container">
+    <div class="section-label">Kundenstimmen</div>
+    <h2 class="section-title">Was unsere Community<br/><em>sagt.</em></h2>
+    <div class="testi-grid">
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Meinen Namen auf Gurmukhi auf einem Hoodie zu sehen hat mich zu Tränen gerührt. Genau das wollte ich."</p>
+        <div class="testi-author"><strong>Harpreet K.</strong> Birmingham, UK</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Habe das Poster für meine Oma als Geschenk bestellt – sie hat es aufgehängt und weint immer noch vor Freude."</p>
+        <div class="testi-author"><strong>Mandeep S.</strong> Toronto, Kanada</div>
+      </div>
+      <div class="testi-card">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">"Endlich eine Marke die versteht, was es bedeutet, Punjabi in der Diaspora zu sein. Danke KaurDesigns!"</p>
+        <div class="testi-author"><strong>Simran P.</strong> Berlin, Deutschland</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<div class="container">
+  <div class="newsletter">
+    <h2>Bleib Teil der<br/>Community</h2>
+    <p>Neue Designs, exklusive Angebote und Punjabi-Kultur direkt in dein Postfach.</p>
+    <div class="nl-form">
+      <input class="nl-input" type="email" placeholder="deine@email.com"/>
+      <button class="nl-btn" onclick="subscribeNewsletter()">Anmelden</button>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">KAUR<span>designs</span></div>
+  <div class="footer-links">
+    <a href="https://www.instagram.com/kaurdesignss18/" target="_blank">Instagram</a>
+    <a href="#">Datenschutz</a>
+    <a href="#">Impressum</a>
+    <a href="#">Kontakt</a>
+  </div>
+  <div class="footer-copy">© 2025 KaurDesigns · Made with ♥ for the Punjabi Diaspora</div>
+</footer>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// Cursor
+const cursor = document.getElementById('cursor');
+const ring = document.getElementById('cursorRing');
+document.addEventListener('mousemove', e => {
+  cursor.style.left = e.clientX + 'px';
+  cursor.style.top = e.clientY + 'px';
+  setTimeout(() => {
+    ring.style.left = e.clientX + 'px';
+    ring.style.top = e.clientY + 'px';
+  }, 80);
+});
+document.querySelectorAll('a,button,.chip,.swatch,.prod-tab').forEach(el => {
+  el.addEventListener('mouseenter', () => { cursor.style.transform = 'translate(-50%,-50%) scale(2)'; ring.style.opacity = '0.2'; });
+  el.addEventListener('mouseleave', () => { cursor.style.transform = 'translate(-50%,-50%) scale(1)'; ring.style.opacity = '0.5'; });
+});
+
+// Large offline dictionary of common Punjabi names & words
+const dict = {
+  // Common surnames
+  'kaur':       { pun: 'ਕੌਰ',          ur: 'کور' },
+  'singh':      { pun: 'ਸਿੰਘ',         ur: 'سنگھ' },
+  // Religious words
+  'waheguru':   { pun: 'ਵਾਹਿਗੁਰੂ',     ur: 'واہِگُرُو' },
+  'ik onkar':   { pun: 'ੴ',            ur: 'اک اونکار' },
+  'satnam':     { pun: 'ਸਤਿਨਾਮ',       ur: 'ست نام' },
+  'khalsa':     { pun: 'ਖਾਲਸਾ',        ur: 'خالصہ' },
+  'seva':       { pun: 'ਸੇਵਾ',         ur: 'سیوا' },
+  'nanak':      { pun: 'ਨਾਨਕ',         ur: 'نانک' },
+  'guru':       { pun: 'ਗੁਰੂ',         ur: 'گرو' },
+  'amrit':      { pun: 'ਅੰਮ੍ਰਿਤ',      ur: 'امرت' },
+  'chardi kala':{ pun: 'ਚੜ੍ਹਦੀ ਕਲਾ',  ur: 'چڑھدی کلا' },
+  // Places
+  'panjab':     { pun: 'ਪੰਜਾਬ',        ur: 'پنجاب' },
+  'punjab':     { pun: 'ਪੰਜਾਬ',        ur: 'پنجاب' },
+  'amritsar':   { pun: 'ਅੰਮ੍ਰਿਤਸਰ',   ur: 'امرتسر' },
+  'ludhiana':   { pun: 'ਲੁਧਿਆਣਾ',      ur: 'لدھیانہ' },
+  'chandigarh': { pun: 'ਚੰਡੀਗੜ੍ਹ',     ur: 'چندی گڑھ' },
+  // Popular female names
+  'simran':     { pun: 'ਸਿਮਰਨ',        ur: 'سمرن' },
+  'gurpreet':   { pun: 'ਗੁਰਪ੍ਰੀਤ',     ur: 'گرپریت' },
+  'harpreet':   { pun: 'ਹਰਪ੍ਰੀਤ',      ur: 'ہرپریت' },
+  'manpreet':   { pun: 'ਮਨਪ੍ਰੀਤ',      ur: 'منپریت' },
+  'jaspreet':   { pun: 'ਜਸਪ੍ਰੀਤ',      ur: 'جسپریت' },
+  'navpreet':   { pun: 'ਨਵਪ੍ਰੀਤ',      ur: 'نوپریت' },
+  'kirpreet':   { pun: 'ਕਿਰਪ੍ਰੀਤ',     ur: 'کرپریت' },
+  'parneet':    { pun: 'ਪਰਨੀਤ',        ur: 'پرنیت' },
+  'ravneet':    { pun: 'ਰਵਨੀਤ',        ur: 'روِنیت' },
+  'jasleen':    { pun: 'ਜਸਲੀਨ',        ur: 'جسلین' },
+  'harleen':    { pun: 'ਹਰਲੀਨ',        ur: 'ہرلین' },
+  'gurleen':    { pun: 'ਗੁਰਲੀਨ',       ur: 'گرلین' },
+  'manleen':    { pun: 'ਮਨਲੀਨ',        ur: 'منلین' },
+  'navleen':    { pun: 'ਨਵਲੀਨ',        ur: 'نولین' },
+  'dilpreet':   { pun: 'ਦਿਲਪ੍ਰੀਤ',     ur: 'دلپریت' },
+  'amandeep':   { pun: 'ਅਮਨਦੀਪ',       ur: 'امندیپ' },
+  'ramandeep':  { pun: 'ਰਮਨਦੀਪ',       ur: 'رمندیپ' },
+  'karandeep':  { pun: 'ਕਰਨਦੀਪ',       ur: 'کرندیپ' },
+  'jasvir':     { pun: 'ਜਸਵੀਰ',        ur: 'جسویر' },
+  'kulvir':     { pun: 'ਕੁਲਵੀਰ',       ur: 'کلویر' },
+  'balvir':     { pun: 'ਬਲਵੀਰ',        ur: 'بلویر' },
+  'satinder':   { pun: 'ਸਤਿੰਦਰ',       ur: 'ستندر' },
+  'surinder':   { pun: 'ਸੁਰਿੰਦਰ',      ur: 'سرندر' },
+  'narinder':   { pun: 'ਨਰਿੰਦਰ',       ur: 'نرندر' },
+  'rajinder':   { pun: 'ਰਜਿੰਦਰ',       ur: 'رجندر' },
+  'davinder':   { pun: 'ਦਵਿੰਦਰ',       ur: 'دوندر' },
+  'paramjit':   { pun: 'ਪਰਮਜੀਤ',       ur: 'پرمجیت' },
+  'amarjit':    { pun: 'ਅਮਰਜੀਤ',       ur: 'امرجیت' },
+  'gurjit':     { pun: 'ਗੁਰਜੀਤ',       ur: 'گرجیت' },
+  'manjit':     { pun: 'ਮਨਜੀਤ',        ur: 'منجیت' },
+  'harjit':     { pun: 'ਹਰਜੀਤ',        ur: 'ہرجیت' },
+  'navjot':     { pun: 'ਨਵਜੋਤ',        ur: 'نوجوت' },
+  'gurjot':     { pun: 'ਗੁਰਜੋਤ',       ur: 'گرجوت' },
+  'harjot':     { pun: 'ਹਰਜੋਤ',        ur: 'ہرجوت' },
+  'manjot':     { pun: 'ਮਨਜੋਤ',        ur: 'منجوت' },
+  'priya':      { pun: 'ਪ੍ਰਿਯਾ',       ur: 'پریا' },
+  'aman':       { pun: 'ਅਮਨ',          ur: 'امن' },
+  'kiran':      { pun: 'ਕਿਰਨ',         ur: 'کرن' },
+  'neha':       { pun: 'ਨੇਹਾ',         ur: 'نیہا' },
+  'pooja':      { pun: 'ਪੂਜਾ',         ur: 'پوجا' },
+  'riya':       { pun: 'ਰਿਯਾ',         ur: 'ریا' },
+  'tanya':      { pun: 'ਤਾਨਿਆ',        ur: 'تانیا' },
+  'anita':      { pun: 'ਅਨੀਤਾ',        ur: 'انیتا' },
+  'sunita':     { pun: 'ਸੁਨੀਤਾ',       ur: 'سنیتا' },
+  'rita':       { pun: 'ਰੀਤਾ',         ur: 'ریتا' },
+  'geeta':      { pun: 'ਗੀਤਾ',         ur: 'گیتا' },
+  'meena':      { pun: 'ਮੀਨਾ',         ur: 'مینا' },
+  'reena':      { pun: 'ਰੀਨਾ',         ur: 'رینا' },
+  'seema':      { pun: 'ਸੀਮਾ',         ur: 'سیما' },
+  'nisha':      { pun: 'ਨਿਸ਼ਾ',        ur: 'نشا' },
+  'usha':       { pun: 'ਉਸ਼ਾ',         ur: 'اُشا' },
+  'asha':       { pun: 'ਆਸ਼ਾ',         ur: 'آشا' },
+  'alisha':     { pun: 'ਅਲੀਸ਼ਾ',       ur: 'علیشا' },
+  'sonia':      { pun: 'ਸੋਨੀਆ',        ur: 'سونیا' },
+  'komal':      { pun: 'ਕੋਮਲ',         ur: 'کومل' },
+  'kavita':     { pun: 'ਕਵਿਤਾ',        ur: 'کویتا' },
+  'deepika':    { pun: 'ਦੀਪਿਕਾ',       ur: 'دیپکا' },
+  'rupinder':   { pun: 'ਰੂਪਿੰਦਰ',      ur: 'روپندر' },
+  'lakhvir':    { pun: 'ਲਖਵੀਰ',        ur: 'لکھویر' },
+  'sharanjit':  { pun: 'ਸ਼ਰਨਜੀਤ',      ur: 'شرنجیت' },
+  // Popular male names
+  'arjun':      { pun: 'ਅਰਜੁਨ',        ur: 'ارجن' },
+  'karan':      { pun: 'ਕਰਨ',          ur: 'کرن' },
+  'ranjit':     { pun: 'ਰਣਜੀਤ',        ur: 'رنجیت' },
+  'jaswant':    { pun: 'ਜਸਵੰਤ',        ur: 'جسونت' },
+  'balwant':    { pun: 'ਬਲਵੰਤ',        ur: 'بلونت' },
+  'kulwant':    { pun: 'ਕੁਲਵੰਤ',       ur: 'کلونت' },
+  'gurmeet':    { pun: 'ਗੁਰਮੀਤ',       ur: 'گرمیت' },
+  'harmeet':    { pun: 'ਹਰਮੀਤ',        ur: 'ہرمیت' },
+  'navneet':    { pun: 'ਨਵਨੀਤ',        ur: 'نونیت' },
+  'parminder':  { pun: 'ਪਰਮਿੰਦਰ',      ur: 'پرمندر' },
+  'jagtar':     { pun: 'ਜਗਤਾਰ',        ur: 'جگتار' },
+  'avtar':      { pun: 'ਅਵਤਾਰ',        ur: 'اوتار' },
+  'sukhdev':    { pun: 'ਸੁਖਦੇਵ',       ur: 'سکھدیو' },
+  'hardev':     { pun: 'ਹਰਦੇਵ',        ur: 'ہردیو' },
+  'gurdev':     { pun: 'ਗੁਰਦੇਵ',       ur: 'گردیو' },
+  'jagjit':     { pun: 'ਜਗਜੀਤ',        ur: 'جگجیت' },
+  'daljit':     { pun: 'ਦਲਜੀਤ',        ur: 'دلجیت' },
+  'sukhwinder': { pun: 'ਸੁਖਵਿੰਦਰ',     ur: 'سکھوندر' },
+  'love':       { pun: 'ਪਿਆਰ',         ur: 'پیار' },
+  'piaar':      { pun: 'ਪਿਆਰ',         ur: 'پیار' },
+};
+
+function updatePreview(val) {
+  if (!val.trim()) return;
+  const key = val.trim().toLowerCase();
+  const found = dict[key];
+  const pun = found ? found.pun : '—';
+  const ur  = found ? found.ur  : '—';
+
+  document.getElementById('stEn').textContent = val;
+  document.getElementById('stPun').textContent = pun;
+  document.getElementById('stUr').textContent = ur;
+  document.getElementById('ovEn').textContent = val;
+  document.getElementById('ovPun').textContent = pun;
+  document.getElementById('ovUr').textContent = ur;
+
+  // Show hint if name not found
+  const hint = document.getElementById('nameHint');
+  if (hint) hint.style.display = found ? 'none' : 'block';
+}
+
+function setWord(w) {
+  document.getElementById('mainInput').value = w;
+  updatePreview(w);
+}
+
+updatePreview('Kaur');
+document.getElementById('mainInput').addEventListener('input', function() { updatePreview(this.value); });
+
+// Products
+function setProd(p, price, btn) {
+  document.querySelectorAll('.prod-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('prodName').textContent = p === 'hoodie' ? 'Hoodie' : p === 'tshirt' ? 'T-Shirt' : 'Poster';
+  document.getElementById('prodPrice').textContent = price;
+  if (p === 'poster') {
+    document.getElementById('garmentShape').setAttribute('d','M45,15 L155,15 L155,225 L45,225 Z');
+    document.getElementById('garmentShadow1').setAttribute('d','M45,15 L50,15 L50,225 L45,225 Z');
+    document.getElementById('garmentShadow2').setAttribute('d','');
+  } else {
+    document.getElementById('garmentShape').setAttribute('d','M60,20 L20,60 L40,70 L40,210 L160,210 L160,70 L180,60 L140,20 Q120,8 100,13 Q80,8 60,20Z');
+    document.getElementById('garmentShadow1').setAttribute('d','M60,20 L20,60 L40,70 L40,210 L46,210 L46,68 L37,68 L34,64 L60,20Z');
+    document.getElementById('garmentShadow2').setAttribute('d','M140,20 L180,60 L163,68 L154,68 L154,210 L160,210 L160,70 L180,60Z');
+  }
+}
+
+// Colors
+function setColor(bg, text, el) {
+  document.querySelectorAll('.swatch').forEach(s => s.classList.remove('on'));
+  el.classList.add('on');
+  document.getElementById('garmentShape').setAttribute('fill', bg);
+  const overlay = document.getElementById('mockupText');
+  overlay.querySelectorAll('.ov-en,.ov-pun,.ov-ur').forEach(e => e.style.color = text);
+  overlay.querySelectorAll('.ov-line').forEach(e => e.style.background = text);
+}
+
+// Order via Instagram DM
+function addToCart() {
+  const word = document.getElementById('mainInput').value || 'Kaur';
+  const prod = document.getElementById('prodName').textContent;
+  const price = document.getElementById('prodPrice').textContent;
+  const pun = document.getElementById('ovPun').textContent;
+  const ur = document.getElementById('ovUr').textContent;
+
+  const msg = `Hallo! Ich möchte gerne bestellen:\n\n🛍 Produkt: ${prod}\n✍️ Name/Wort: ${word}\nਪੰਜਾਬੀ: ${pun}\nاردو: ${ur}\n💰 Preis: €${price}\n\nBitte meldet euch mit den nächsten Schritten!`;
+
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(msg).then(() => {
+      showToast('✓ Bestellung kopiert! Instagram wird geöffnet...');
+      setTimeout(() => {
+        window.open('https://www.instagram.com/kaurdesignss18/', '_blank');
+        setTimeout(() => showToast('📲 Einfach die DM einfügen & abschicken!'), 1500);
+      }, 1000);
+    }).catch(() => {
+      window.open('https://www.instagram.com/kaurdesignss18/', '_blank');
+      showToast('📲 Instagram geöffnet – schick uns eine DM!');
+    });
+  } else {
+    window.open('https://www.instagram.com/kaurdesignss18/', '_blank');
+    showToast('📲 Instagram geöffnet – schick uns eine DM!');
+  }
+}
+
+// Newsletter
+function subscribeNewsletter() {
+  showToast('✓ Willkommen in der Community!');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 3000);
+}
+
+// Scroll reveal
+const observer = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) { e.target.style.opacity='1'; e.target.style.transform='translateY(0)'; }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.feat-card,.testi-card,.step,.studio-card').forEach(el => {
+  el.style.opacity='0'; el.style.transform='translateY(20px)';
+  el.style.transition='opacity 0.6s ease, transform 0.6s ease';
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
